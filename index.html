@@ -4,6 +4,21 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#081215;color:#f3fffc;font:18px/1.6 system-ui}main{max-width:840px;margin:auto;padding:5vw 6vw}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}a{color:#70f8cd}b{letter-spacing:.18em}h1{font-size:clamp(44px,8vw,82px);line-height:1.02;letter-spacing:-.055em}p{color:#bfced0}.cta{display:inline-block;text-decoration:none;background:#70f8cd;color:#082522;padding:14px 24px;border-radius:50px;font-weight:700}article{padding:30px 0}section{border-top:1px solid #446066;padding:20px 0}small{display:block;margin-top:14px;color:#adc8c7}a:focus-visible{outline:3px solid white;outline-offset:5px}
 </style><main><header><b>STRIDE</b><a href="privacy.html">Privacy notice</a></header>
+<section id="invite" hidden aria-labelledby="inviter">
+<h2 id="inviter"></h2>
+<a class="cta" id="open">Open invitation in STRIDE</a>
+<p>Check the ID before sending a friend request. No health results are shared by opening this link. If STRIDE isn’t installed, download it below, then return to this page.</p></section>
+<script>
+function showInvitation() {
+  const match = /^#invite=([a-z0-9_]{3,24})$/.exec(location.hash)
+  document.getElementById('invite').hidden = !match
+  if (!match) return
+  document.getElementById('inviter').textContent = 'Compare with @' + match[1]
+  document.getElementById('open').href = 'stride://app/invite/' + match[1]
+}
+showInvitation()
+addEventListener('hashchange',showInvitation)
+</script>
 <article><h1>Your week.<br>Your friends.<br>Your pace.</h1>
 <p>Compare steps, sleep stages and activity with friends on Android. See yesterday, a week or a month at a glance. Pick the summaries you share.</p>
 <a class="cta" href="https://github.com/gmanideepreddy07-code/STRIDE-updates/releases/latest/download/STRIDE.apk">Download for Android</a>
