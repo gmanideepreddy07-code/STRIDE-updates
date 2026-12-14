@@ -4,6 +4,12 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
 
+## 0.36.0
+
+Home now puts Compare and Health above a weekly goal. Expand Saved days and XP for the calendar, levels and points. Choose Everyone or focus on a friend directly in Compare. Open standings for the XP rings and group milestones, or pin XP to keep them visible.
+
+Sleep, steps, exercise and estimated cardio load have shortcuts when they have no cards. Other stats are grouped by topic. Shorter photo header, clearer saved-day instructions, one-day accessibility labels and fewer repeated hints. Existing scoring and sharing settings are unchanged.
+
 ## 0.35.0
 
 Home has a weekly goal that renews on Monday. Start at three saved days or choose one to seven. Revisit six weeks of saved XP dates and see each recap without earning bonus XP.
