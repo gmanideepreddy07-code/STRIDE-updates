@@ -18,8 +18,8 @@ jobs:
         run: |
           set -eu
           for asset in STRIDE.apk STRIDE-legacy.apk; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v36/$asset" -o "$asset"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v37/$asset" -o "$asset"
           done
-          echo 'ca0bea197bcfadc30350604b9771a5ce2af52375cff2eed00a08f0873ae8759c  STRIDE.apk' | sha256sum -c -
-          echo '1623c4b1bfa231337bd4a06cd371e4264d0cd3fa25b67253bf45448ed218e926  STRIDE-legacy.apk' | sha256sum -c -
-          gh release create v0.33.0-36 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.33.0 · Your group at a glance' --notes 'Choose up to six stats to refresh together in Compare. See XP gaps, ties, your previous week and days recorded. Invite friends by link. Sharing pinned results is optional and separate from opening stats. Pause automatic sharing in Sharing settings. Device XP remains unverified. New users install STRIDE.apk. Older developer previews use STRIDE-legacy.apk.'
+          echo 'b3699e1a7419dc33b4f874447181583ce98f689b231ce88bdec8045b926d222d  STRIDE.apk' | sha256sum -c -
+          echo '82f25584f839e1c97f1f672938bca5b2eed98c1a39f33ce931dafcc9462870fd  STRIDE-legacy.apk' | sha256sum -c -
+          gh release create v0.34.0-37 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.34.0 · Catch up with your group' --notes 'See changed friend results after your first check, weekly group milestones and exact values beside each name. Opening an updated stat follows your sharing preferences. Home fits all seven days. Larger text wraps in challenges and collections. Device XP remains unverified. New installs use STRIDE.apk. Original developer previews use STRIDE-legacy.apk.'
