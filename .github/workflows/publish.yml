@@ -1,0 +1,27 @@
+name: Publish signed Android release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify signed artifacts and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          for asset in STRIDE.apk STRIDE-legacy.apk; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$asset?ref=android-v35" > "$asset"
+          done
+          echo '3eb86d05e95b4cc339b709a40fecc0502375578ad411cfa54df1997aa383f65f  STRIDE.apk' | sha256sum -c -
+          echo 'd286b7877dec5c62f959e6291af47ce59e78e6d772e8a18fd01947efabf2b2cb  STRIDE-legacy.apk' | sha256sum -c -
+          gh release create v0.32.0-35 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.32.0 · Android updates and Google Health' --notes 'New installs should use STRIDE.apk. Earlier developer preview users should install STRIDE-legacy.apk over their existing app.
+
+          STRIDE now checks for updates and lets you review each version before Android asks to install it. Profile also has a manual check. Health offers optional read-only Google Health cloud import for seven days of steps and sleep. Access depends on Google eligibility and approval.'
