@@ -4,6 +4,12 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
 
+## 0.35.0
+
+Home has a weekly goal that renews on Monday. Start at three saved days or choose one to seven. Revisit six weeks of saved XP dates and see each recap without earning bonus XP.
+
+Tap a friend on Compare and choose Always compare to remember a favourite. Complete matching periods show the difference between your results. All friends remain on the board. Steps now have segmented comparisons and daily columns, sleep has a duration curve with gaps for missing records. Open a multi-day stat to see your own daily trend. Imported totals are in Daily details. The goal and favourite stay on this phone. No extra sharing or permissions are required.
+
 ## 0.34.0
 
 See which friends have new or changed results since you last checked a period. The first successful check sets your baseline. Tapping an update opens that stat and follows your existing sharing settings.
