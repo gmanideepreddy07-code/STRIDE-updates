@@ -4,6 +4,14 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
 
+## 0.34.0
+
+See which friends have new or changed results since you last checked a period. The first successful check sets your baseline. Tapping an update opens that stat and follows your existing sharing settings.
+
+See named bars and exact values together. Duplicate names use friend IDs across pages. Each seven combined days of device XP is a rolling group milestone. It gives no additional XP. Your board only includes results visible to you.
+
+Compare has a smaller toolbar and shortcuts for empty stats. Home fits all seven days. Challenge, collection and activity controls wrap at large text sizes. The update checker now skips unavailable Android package information. Google Health verification remains pending.
+
 ## 0.33.0
 
 Choose up to six stats in Compare to refresh together when you visit. A separate switch shares pinned results with all accepted friends. Changing pins stops this option. Pause all automatic sharing in Sharing settings. Select a card to see everyone for the same period.
