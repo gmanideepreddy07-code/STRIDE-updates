@@ -18,7 +18,7 @@ jobs:
         run: |
           set -eu
           for asset in STRIDE.apk STRIDE-legacy.apk; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$asset?ref=android-v35" > "$asset"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v35/$asset" -o "$asset"
           done
           echo '3eb86d05e95b4cc339b709a40fecc0502375578ad411cfa54df1997aa383f65f  STRIDE.apk' | sha256sum -c -
           echo 'd286b7877dec5c62f959e6291af47ce59e78e6d772e8a18fd01947efabf2b2cb  STRIDE-legacy.apk' | sha256sum -c -
