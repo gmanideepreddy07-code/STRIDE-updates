@@ -18,8 +18,8 @@ jobs:
         run: |
           set -eu
           for asset in STRIDE.apk STRIDE-legacy.apk; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v38/$asset" -o "$asset"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v39/$asset" -o "$asset"
           done
-          echo 'd85ff7519a86dd7e962279e57fb3f74a837a7f83ad3da2ef34a1eaa273876613  STRIDE.apk' | sha256sum -c -
-          echo 'c90370bca12652331082ba41a2db714a95673fc7dcd26649abbbb2321a55fba2  STRIDE-legacy.apk' | sha256sum -c -
-          gh release create v0.35.0-38 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.35.0 · Make every week count' --notes 'Set a weekly goal on Home, revisit six weeks and remember a favourite in Compare. Tap dates on new steps and sleep charts. No new sharing or extra XP. New installations use STRIDE.apk. Original previews use STRIDE-legacy.apk.'
+          echo '49ad95c6976a1133d32c0169ae1bfdd1b9cafda6c68fddac93c6430dfe54127c  STRIDE.apk' | sha256sum -c -
+          echo '8fb0a9839b85d72543c01fb089311493d851d9c1c435f4698be20ec950801a8e  STRIDE-legacy.apk' | sha256sum -c -
+          gh release create v0.36.0-39 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.36.0 · Friends first' --notes 'Home puts Compare and Health first. Select friends directly. Open standings for XP or pin it. Four quick comparisons and grouped stats simplify the first visit. Scoring and sharing are unchanged. New installations use STRIDE.apk. Original previews use STRIDE-legacy.apk.'
