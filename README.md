@@ -4,6 +4,12 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
 
+## 0.37.0
+
+Pin steps and sleep together from Compare when your pin list is empty, or pin a single stat from its chart. Pin changes pause automatic pinned sharing. Opening a stat still follows your separate sharing setting.
+
+On a 7 or 30 day board, pinned measurements now show yesterday against your prior average when enough days are recorded. Select a day on your own chart for the same context. Everyone compares you with friends who have complete matching periods, including other pages. Updated the Google sign-in explanation. No additional permissions or XP.
+
 ## 0.36.0
 
 Home now puts Compare and Health above a weekly goal. Expand Saved days and XP for the calendar, levels and points. Choose Everyone or focus on a friend directly in Compare. Open standings for the XP rings and group milestones, or pin XP to keep them visible.
