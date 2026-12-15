@@ -18,8 +18,8 @@ jobs:
         run: |
           set -eu
           for asset in STRIDE.apk STRIDE-legacy.apk; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v39/$asset" -o "$asset"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v40/$asset" -o "$asset"
           done
-          echo '49ad95c6976a1133d32c0169ae1bfdd1b9cafda6c68fddac93c6430dfe54127c  STRIDE.apk' | sha256sum -c -
-          echo '8fb0a9839b85d72543c01fb089311493d851d9c1c435f4698be20ec950801a8e  STRIDE-legacy.apk' | sha256sum -c -
-          gh release create v0.36.0-39 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.36.0 · Friends first' --notes 'Home puts Compare and Health first. Select friends directly. Open standings for XP or pin it. Four quick comparisons and grouped stats simplify the first visit. Scoring and sharing are unchanged. New installations use STRIDE.apk. Original previews use STRIDE-legacy.apk.'
+          echo '9552662dd65e38e9b08f5cd19560a6e9f9a10f6bde4143673ec1bb38954f9a0f  STRIDE.apk' | sha256sum -c -
+          echo '9be0b7030074a9610644ab31aa2c5e963b57b68aa58dd58ee81bd1374723d85d  STRIDE-legacy.apk' | sha256sum -c -
+          gh release create v0.37.0-40 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.37.0 · Yesterday at a glance' --notes 'Pin steps and sleep together or pin a stat from its chart. See yesterday against your prior average and compare with friends across pages for matching complete periods. Changing pins pauses pinned sharing. No new permissions. New installs use STRIDE.apk. Original previews use STRIDE-legacy.apk.'
