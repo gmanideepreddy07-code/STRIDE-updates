@@ -4,6 +4,16 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
 
+## 0.38.0
+
+A new look with three tabs: Today, Friends and Health. Today opens with a running track showing how many days each friend saved in the last seven. Save your own day in one tap.
+
+Sleep and steps now show next to your usual range, once you have seven recorded days. Every stat in Compare uses the same line: orange is you, blue is who you compare with, grey dots are your other friends. Health opens on your day-by-day history. Drag across the chart to read any day.
+
+Choose Light, Dark or Same as phone. These replace the seven themes, and tabs can no longer be reordered. Import, saved copy, access and deletion are in Health, under Data and permissions.
+
+Today, Health and Compare now read allowed steps and sleep while they are open. Reading sends nothing. Your sharing settings, permissions and XP are unchanged.
+
 ## 0.37.0
 
 Pin steps and sleep together from Compare when your pin list is empty, or pin a single stat from its chart. Pin changes pause automatic pinned sharing. Opening a stat still follows your separate sharing setting.
