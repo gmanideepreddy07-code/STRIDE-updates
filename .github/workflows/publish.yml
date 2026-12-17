@@ -18,8 +18,8 @@ jobs:
         run: |
           set -eu
           for asset in STRIDE.apk STRIDE-legacy.apk; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v41/$asset" -o "$asset"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/android-v42/$asset" -o "$asset"
           done
-          echo '55c8a22b610c77a50609c946f372e4e9544aa608befece4f9c332987aacc5900  STRIDE.apk' | sha256sum -c -
-          echo '39ee08c0b6dc8b9232b61db0d21e2b1d19f1fef1ece54f42cf9409e8a689d25c  STRIDE-legacy.apk' | sha256sum -c -
-          gh release create v0.38.0-41 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.38.0 · At a glance' --notes 'Three tabs now lead to Today, Friends and Health. Save qualifying days in one tap, compare on a shared scale and explore daily history. Today, Health and Compare read permitted steps and sleep while open. Reading alone sends nothing. Light, Dark and Same as phone replace the previous themes. Existing users can update in the app. New installs use STRIDE.apk. Original previews use STRIDE-legacy.apk.'
+          echo '292c554ae483a035c0506d978a585e362ea785bc1d72f27653d5457f5ebfef06  STRIDE.apk' | sha256sum -c -
+          echo '141257c68f2ecaa1cd510543c87a7450c537c81bca6e0a26cc3aa29e1f68c4ca  STRIDE-legacy.apk' | sha256sum -c -
+          gh release create v0.39.0-42 --verify-tag --latest STRIDE.apk STRIDE-legacy.apk --title 'STRIDE 0.39.0 · Straight from your watch' --notes 'Reconnect Google Health in Health to see watch data in Today, Compare and saved days. Sleep counts on the day you wake up. Try daily face-offs, step guesses and optional reminders. Face-offs require 0.39.0 on both phones and seven recorded days. Google may show an unverified app warning.'
