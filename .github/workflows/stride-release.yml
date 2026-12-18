@@ -1,0 +1,183 @@
+name: STRIDE Android release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Select stride-signer-v1 above. Publishing requires environment approval.
+        type: choice
+        options: [build-only, verify-signing, publish]
+        required: true
+        default: build-only
+      source:
+        description: Full commit SHA on STRIDE main (blank uses current main)
+        required: false
+        type: string
+      notes:
+        description: Public update notes (required for publish)
+        type: string
+        required: false
+permissions: {}
+concurrency:
+  group: stride-android-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Verify dispatch and fetch STRIDE without credentials
+        env:
+          COMMIT: ${{ inputs.source }}
+          MODE: ${{ inputs.mode }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/stride-signer-v1 ]] || { echo 'Run from stride-signer-v1'; exit 1; }
+          [[ "$GITHUB_ACTOR_ID" == 282048705 || "$GITHUB_ACTOR_ID" == 138987225 ]]
+          if [[ "$MODE" == publish ]]; then [[ -n "${NOTES//[[:space:]]/}" && ${#NOTES} -le 3900 ]]; fi
+          git clone --single-branch -b main --no-tags https://github.com/gmanideepreddy07-code/STRIDE.git app-src
+          cd app-src
+          if [[ -n "$COMMIT" ]]; then
+            [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$COMMIT" origin/main
+            git checkout --detach "$COMMIT"
+          fi
+          echo "Source: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Prepare SDK and verify public client settings against the signed 0.39.0 reference
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37' 'build-tools;36.0.0'
+          curl -fLsS --retry 3 https://github.com/gmanideepreddy07-code/STRIDE-updates/releases/download/v0.39.0-42/STRIDE.apk -o reference.apk
+          echo '292c554ae483a035c0506d978a585e362ea785bc1d72f27653d5457f5ebfef06  reference.apk' | sha256sum -c -
+          python3 -I - <<'PY'
+          import re, zipfile
+          with zipfile.ZipFile('reference.apk') as z:
+              dex = [z.read(n) for n in z.namelist() if re.fullmatch(r'classes\d*\.dex', n)]
+          with open('app-src/stride.properties', 'xb') as out:
+              for name, pattern in [(b'supabase.url', rb'https://[a-z0-9]{20}\.supabase\.co/?\x00'),
+                                    (b'supabase.publishableKey', rb'sb_publishable_[A-Za-z0-9_-]{20,}\x00')]:
+                  values = {m[:-1] for data in dex for m in re.findall(pattern, data)}
+                  if len(values) != 1: raise SystemExit('Unexpected public configuration')
+                  out.write(name+b'='+values.pop()+b'\n')
+          PY
+      - name: Test, lint and assemble unsigned GitHub release
+        working-directory: app-src
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon test lint :app:assembleRelease -PstrideGithub=true
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging"
+          grep '^package:' "$RUNNER_TEMP/badging" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$apk" >> "$GITHUB_STEP_SUMMARY"
+      - name: Transfer unsigned APK to a fresh signing runner
+        if: inputs.mode != 'build-only'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-${{ github.run_attempt }}
+          path: app-src/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  sign:
+    needs: build
+    if: github.ref == 'refs/heads/stride-signer-v1' && (inputs.mode == 'verify-signing' || inputs.mode == 'publish')
+    name: Approve Android / ${{ inputs.mode }}
+    environment: stride-signing
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: unsigned-${{ github.run_attempt }}
+          path: unsigned
+      - name: Check app identity and version
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/build-tools/36.0.0"
+          if [[ ! -x "$sdk/apksigner" ]]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'; fi
+          apk=unsigned/app-release-unsigned.apk
+          [[ -f "$apk" && ! -L "$apk" ]]
+          "$sdk/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging"
+          if grep -q '^application-debuggable' "$RUNNER_TEMP/badging"; then exit 1; fi
+          grep -q "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'" "$RUNNER_TEMP/badging"
+          python3 -I - <<'PY'
+          import os, pathlib, re
+          info = (pathlib.Path(os.environ['RUNNER_TEMP'])/'badging').read_text()
+          m = re.search(r"^package: name='app\.stride\.demo' versionCode='([1-9][0-9]*)' versionName='([0-9]+\.[0-9]+\.[0-9]+)-github'", info, re.M)
+          if not m: raise SystemExit('Unexpected application or version')
+          code, version = m.groups()
+          with open(os.environ['GITHUB_ENV'],'a') as env:
+              print(f'TAG=v{version}-{code}',file=env)
+              print(f'VERSION={version}',file=env)
+              print(f'CODE={code}',file=env)
+          PY
+          sha256sum "$apk"
+      - name: Sign and verify both identities without running app code
+        env:
+          MAIN_STORE: ${{ secrets.STRIDE_MAIN_P12 }}
+          MAIN_PASS: ${{ secrets.STRIDE_MAIN_PASS }}
+          OLD_STORE: ${{ secrets.STRIDE_LEGACY_STORE }}
+          OLD_PASS: ${{ secrets.STRIDE_LEGACY_PASS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${MAIN_STORE:?Missing main keystore}" "${OLD_STORE:?Missing legacy keystore}" "${MAIN_PASS:?Missing main password}" "${OLD_PASS:?Missing legacy password}"
+          sdk="$ANDROID_HOME/build-tools/36.0.0"
+          dir=$(mktemp -d /dev/shm/stride.XXXXXXXX)
+          trap 'rm -f -- "$dir/main" "$dir/old"; rmdir -- "$dir"' EXIT
+          printf '%s' "$MAIN_STORE" | base64 -d > "$dir/main"
+          printf '%s' "$OLD_STORE" | base64 -d > "$dir/old"
+          unset MAIN_STORE OLD_STORE
+          sign_one() {
+            local store=$1 alias_name=$2 pass_var=$3 output=$4 expected=$5
+            "$sdk/apksigner" sign --ks "$dir/$store" --ks-key-alias "$alias_name" --ks-pass "env:$pass_var" --v4-signing-enabled false --out "$output" unsigned/app-release-unsigned.apk
+            cert=$("$sdk/apksigner" verify --print-certs "$output")
+            grep -Fxq "Signer #1 certificate SHA-1 digest: $expected" <<< "$cert"
+            [[ $(stat -c %s "$output") -lt 150000000 ]]
+            "$sdk/aapt" dump badging "$output" > "$RUNNER_TEMP/signed"
+            cmp "$RUNNER_TEMP/badging" "$RUNNER_TEMP/signed"
+          }
+          sign_one main stride-upload MAIN_PASS STRIDE.apk 4c4a062655742da9648d913e334ed0b320838b13
+          sign_one old androiddebugkey OLD_PASS STRIDE-legacy.apk f5784554725bb8e5b5211d810d156cde82e3456b
+          unset MAIN_PASS OLD_PASS
+          sha256sum STRIDE.apk STRIDE-legacy.apk >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish both signed files together and verify the updater feed
+        if: inputs.mode == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -euo pipefail
+          export GH_REPO="$GITHUB_REPOSITORY"
+          prev=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          [[ "$prev" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*$ ]]
+          (( CODE > ${prev##*-} )) || { echo 'Increase versionCode first'; exit 1; }
+          printf '%s\n' "$NOTES" > notes.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --draft --title "STRIDE $VERSION" --notes-file notes.txt STRIDE.apk STRIDE-legacy.apk
+          id=$(gh api "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name == env.TAG and .draft == true) | .id')
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/releases/$id" > draft.json
+          verify() {
+            local asset digest
+            for asset in STRIDE.apk STRIDE-legacy.apk; do
+              digest=$(sha256sum "$asset" | cut -d' ' -f1)
+              jq -e --arg n "$asset" --arg d "sha256:$digest" '(.assets | length == 2) and any(.assets[]; .name == $n and .digest == $d)' "$1" > /dev/null
+            done
+          }
+          verify draft.json
+          gh release edit "$TAG" --draft=false --latest
+          for i in {1..12}; do
+            gh api "repos/$GH_REPO/releases/latest" > latest.json
+            if jq -e --arg tag "$TAG" '.tag_name == $tag and (.draft == false) and (.prerelease == false)' latest.json > /dev/null; then
+              verify latest.json
+              echo "Verified $TAG" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
