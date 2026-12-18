@@ -48,7 +48,7 @@ jobs:
       - name: Prepare SDK and verify public client settings against the signed 0.39.0 reference
         run: |
           set -euo pipefail
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37' 'build-tools;36.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;36.0.0'
           curl -fLsS --retry 3 https://github.com/gmanideepreddy07-code/STRIDE-updates/releases/download/v0.39.0-42/STRIDE.apk -o reference.apk
           echo '292c554ae483a035c0506d978a585e362ea785bc1d72f27653d5457f5ebfef06  reference.apk' | sha256sum -c -
           python3 -I - <<'PY'
