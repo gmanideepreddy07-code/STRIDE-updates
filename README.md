@@ -2,7 +2,19 @@
 
 [Latest APK](https://github.com/gmanideepreddy07-code/STRIDE-updates/releases/latest/download/STRIDE.apk) · [Release notes](https://github.com/gmanideepreddy07-code/STRIDE-updates/releases/latest) · [Privacy](privacy.html)
 
-Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update.
+Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update. You can also check in your profile.
+
+The newest public version is 0.39.0 (42). 0.40.0 is not published yet. STRIDE offers an update only when it appears under [Releases](https://github.com/gmanideepreddy07-code/STRIDE-updates/releases). Keep your current installation, because uninstalling STRIDE erases the data saved on your phone.
+
+## 0.39.0
+
+Fitbit and Pixel Watch sleep and steps from Google Health now appear in Today, Health, Compare and saved days. Connect Google Health at the top of Health. If you connected it before, tap Connect once more. Google Health is used first, Health Connect fills missing days, and the two are never added together.
+
+Each night now counts in full on the day you wake up, so some past days may change. Health also lists more stats from Google Health, including VO₂ max, blood oxygen, resting pulse, heart rate variability and breathing.
+
+Try a daily face-off with friends, guess tomorrow's steps, and turn on an optional daily reminder. Playing a face-off sends yesterday's steps and sleep and your 30-day averages to your friends. STRIDE asks before the first round. Face-offs need 0.39.0 on both phones and seven recorded days. Pull down on Today, Friends or Health to refresh.
+
+Google may show an unverified app warning.
 
 ## 0.38.0
 
