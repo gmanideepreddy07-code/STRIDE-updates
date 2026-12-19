@@ -4,7 +4,17 @@
 
 Use STRIDE.apk for a new installation. If you previously installed a developer preview directly from the creator, use STRIDE-legacy.apk to preserve your existing data. Once installed, STRIDE checks for future updates on launch. Android asks before installing each update. You can also check in your profile.
 
-The newest public version is 0.39.0 (42). 0.40.0 is not published yet. STRIDE offers an update only when it appears under [Releases](https://github.com/gmanideepreddy07-code/STRIDE-updates/releases). Keep your current installation, because uninstalling STRIDE erases the data saved on your phone.
+STRIDE offers an update only when it appears under [Releases](https://github.com/gmanideepreddy07-code/STRIDE-updates/releases). Keep your current installation, because uninstalling STRIDE erases the data saved on your phone.
+
+## 0.41.0
+
+A new look with a step goal ring on Today and named bars in Compare. The Friends tab is now called Compare, and STRIDE opens on it.
+
+Compare starts on cardio load, for yesterday or daily averages over 7 or 30 days. Today shows your last seven full days. Load is an estimate from heart-rate samples in Health Connect, not a watch score. Share it with selected friends from Details. Steps, sleep and XP are one tap away.
+
+Today lists every stat STRIDE can read next to your friends' results. If you agree to automatic sharing, STRIDE sends your averages for yesterday, 7 and 30 days to every accepted friend while it is open. Weight, body fat, temperature, glucose and calories are never sent. You can turn it off on Today.
+
+Sharing check in your profile shows what each friend has from you and what is missing. Tap or hold your friend ID to copy it.
 
 ## 0.39.0
 
